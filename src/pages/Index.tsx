@@ -1,7 +1,9 @@
 import {
+  Activity,
   ArrowDown,
   ArrowUpRight,
   BookOpen,
+  Code2,
   Database,
   Dna,
   Github,
@@ -9,8 +11,12 @@ import {
   Linkedin,
   Mail,
   MapPin,
+  MessagesSquare,
   Microscope,
+  School,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import { useState } from "react";
 
 const cvUrl = `${import.meta.env.BASE_URL}Daniel_Adediran_CV.pdf`;
 
@@ -56,6 +62,142 @@ const researchAreas = [
     description:
       "Designing practical curricula, mentoring learners, and making technical ideas accessible.",
     tools: "Curriculum design · teaching · mentorship",
+  },
+];
+
+type Project = {
+  label: string;
+  title: string;
+  summary: string;
+  points: string[];
+  stats?: { value: string; label: string }[];
+  tags: string[];
+  links: { text: string; href: string; kind: "app" | "code" }[];
+  icon: LucideIcon;
+  featured?: boolean;
+  // Optional app screenshot. Drop the file into /public/projects/ and it
+  // appears automatically; if the file is missing the card simply omits it.
+  preview?: { src: string; alt: string };
+};
+
+function ProjectPreview({ src, alt }: { src: string; alt: string }) {
+  const [hidden, setHidden] = useState(false);
+  if (hidden) return null;
+  return (
+    <figure className="project-preview">
+      <img
+        src={`${import.meta.env.BASE_URL}${src}`}
+        alt={alt}
+        loading="lazy"
+        onError={() => setHidden(true)}
+      />
+    </figure>
+  );
+}
+
+const projects: Project[] = [
+  {
+    label: "MAEPiMS CHALLENGE 2026 · WINNER, INDIVIDUAL CATEGORY",
+    title: "Nigeria Influenza Forecaster",
+    summary:
+      "A probabilistic forecasting system that predicts weekly influenza cases, hospitalisations, and deaths up to eight weeks ahead for all 36 states and the FCT, with uncertainty ranges, peak-week probabilities, and rising-or-falling signals that planners can use before cases climb. Developed on the challenge’s synthetic surveillance data.",
+    points: [
+      "An equal-weight ensemble of LightGBM quantile regression and a Random Forest, with one pooled model per outcome using lagged history, growth rates, calendar timing, and each state’s population, zone, and climate class.",
+      "Chosen through a same-data comparison against a seasonal-naive baseline, Random Forest, Gradient Boosting, and LightGBM under strict rolling-origin backtesting; the ensemble had the lowest error, weighted interval score, and CRPS on the largest test fold.",
+      "Honest about its limits: 90% intervals were under-calibrated on average (50.4% coverage for cases) but reached 86.7% once a second season of training data was added, with conformal calibration recommended as the next step.",
+    ],
+    stats: [
+      { value: "~⅓", label: "Mean absolute error vs. a naive baseline" },
+      { value: "9–11%", label: "Lower weighted interval score than LightGBM alone" },
+      { value: "8", label: "Weeks ahead, from state to national level" },
+      { value: "37", label: "Reporting units: 36 states and the FCT" },
+    ],
+    tags: [
+      "Python",
+      "LightGBM",
+      "Random Forest",
+      "scikit-learn",
+      "Probabilistic forecasting",
+      "Streamlit",
+    ],
+    links: [
+      {
+        text: "Open the live forecaster",
+        href: "https://flu-forcaster.streamlit.app/",
+        kind: "app",
+      },
+      {
+        text: "View source code",
+        href: "https://github.com/maepimschallenge/MAEPiMS-2.0-2026-/tree/main/Dexwel",
+        kind: "code",
+      },
+    ],
+    icon: Activity,
+    featured: true,
+    preview: {
+      src: "projects/flu-forecaster.png",
+      alt: "Screenshot of the Nigeria Influenza Forecaster app showing an eight-week forecast with uncertainty ranges",
+    },
+  },
+  {
+    label: "AI EDUCATION · FRAMEWORK & TOOLKIT",
+    title: "AISS Framework: AI education for Nigerian secondary schools",
+    summary:
+      "Nigeria has added AI to its national curriculum, yet only about 12% of secondary schools have a computer lab. Co-authored with Aaron Pam (Blueberg Technologies), the AISS Framework helps teachers and school leaders deliver hands-on AI education whatever the power supply or internet access, holding learning outcomes constant while the mode of delivery changes.",
+    points: [
+      "Four learner competencies (Understand, Use, Evaluate, Construct) taught through a five-stage path from JSS 1 to SS 3.",
+      "Four delivery tiers, from paper-and-card lessons that need no electricity to online project work, so that no school is excluded.",
+      "Ready-to-use instruments: a 12-week club curriculum, project rubric, learner portfolio, baseline–endline assessment, costing, and monitoring indicators.",
+      "A conceptual design paper; a pilot with at least one school per tier is the planned next step.",
+    ],
+    stats: [
+      { value: "4", label: "Competency domains" },
+      { value: "5", label: "Learner stages" },
+      { value: "4", label: "Delivery tiers" },
+      { value: "6", label: "Enabling conditions" },
+    ],
+    tags: [
+      "AI literacy",
+      "Curriculum design",
+      "Education policy",
+      "Monitoring & evaluation",
+      "Streamlit",
+    ],
+    links: [
+      {
+        text: "Open the AISS toolkit",
+        href: "https://aisstoolkit.streamlit.app/",
+        kind: "app",
+      },
+    ],
+    icon: School,
+    preview: {
+      src: "projects/aiss-toolkit.png",
+      alt: "Screenshot of the AISS toolkit app for AI education in Nigerian secondary schools",
+    },
+  },
+  {
+    label: "AI PRODUCT · LIVE PROTOTYPE",
+    title: "convo.ai",
+    summary:
+      "A conversational alternative to the standard online form. Respondents answer one question at a time by typing or speaking, and an AI interviewer can ask a follow-up when an answer needs more detail. Built to make data collection more inclusive.",
+    points: [
+      "A conversational form, not a voice assistant: voice is simply an optional way to read and answer.",
+      "Pilot-tested against a form-style survey to compare how people respond to the conversational format.",
+    ],
+    tags: ["Conversational AI", "Survey design", "Data collection"],
+    links: [
+      {
+        text: "Try the prototype",
+        href: "https://convos-fm71.onrender.com",
+        kind: "app",
+      },
+    ],
+    icon: MessagesSquare,
+    preview: {
+      src: "projects/convo-ai.png",
+      alt: "Screenshot of the convo.ai conversational survey prototype",
+    },
   },
 ];
 
@@ -205,6 +347,7 @@ const certifications = [
 ];
 
 const awards = [
+  "Winner, Individual Category · MAEPiMS Challenge 2026, influenza forecasting",
   "Fair Forward Best Methodological Rigor Award (2025)",
   "Poster Award · Nnamdi Azikiwe Bioinformatics Genomics Consortium (2022)",
   "RNA Therapeutics Symposium Scholarship (2022)",
@@ -254,6 +397,7 @@ function Index() {
           <nav className="main-nav" aria-label="Main navigation">
             <a href="#about">About</a>
             <a href="#expertise">Research</a>
+            <a href="#projects">Projects</a>
             <a href="#experience">Experience</a>
             <a href="#teaching">Teaching</a>
             <a href="#publications">Publications</a>
@@ -428,6 +572,78 @@ function Index() {
                 · Docker · HPC · LaTeX/Overleaf · Quarto · MEGA · Clustal Omega
                 · IQ-TREE · Nextclade · Nextstrain · DESeq2 · Power BI
               </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="section projects-section" id="projects">
+          <div className="page-width">
+            <SectionHeading
+              eyebrow="SELECTED PROJECTS"
+              title="Tools, frameworks & prototypes."
+              description="Applied work where data, AI, and public-health practice meet—built to be used, tested, and improved."
+            />
+            <div className="project-grid">
+              {projects.map((project) => {
+                const Icon = project.icon;
+                return (
+                  <article
+                    className={`project-card${project.featured ? " project-featured" : ""}`}
+                    key={project.title}
+                  >
+                    <div className="project-top">
+                      <span className="project-label">{project.label}</span>
+                      <span className="project-icon">
+                        <Icon size={19} aria-hidden="true" />
+                      </span>
+                    </div>
+                    <h3>{project.title}</h3>
+                    <p className="project-summary">{project.summary}</p>
+                    <ul className="project-points">
+                      {project.points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                    {project.preview && (
+                      <ProjectPreview
+                        src={project.preview.src}
+                        alt={project.preview.alt}
+                      />
+                    )}
+                    {project.stats && (
+                      <dl className="project-stats">
+                        {project.stats.map((stat) => (
+                          <div key={stat.label}>
+                            <dt>{stat.label}</dt>
+                            <dd>{stat.value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
+                    <div className="project-tags">
+                      {project.tags.map((tag) => (
+                        <span key={tag}>{tag}</span>
+                      ))}
+                    </div>
+                    <div className="project-links">
+                      {project.links.map((link) => (
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          key={link.href}
+                        >
+                          {link.kind === "code" ? (
+                            <Code2 size={15} aria-hidden="true" />
+                          ) : null}
+                          {link.text}
+                          <ArrowUpRight size={15} aria-hidden="true" />
+                        </a>
+                      ))}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
